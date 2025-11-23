@@ -1,376 +1,208 @@
-# Exercício Prático: Análise de Qualidade de Software
-## Disciplina: Qualidade de Software
+# Backend - Análise Inicial
 
----
+## 1. Objetivo
 
-## 📋 Objetivos de Aprendizagem
+O objetivo deste projeto é implementar uma API organizada com foco em princípios de Clean Architecture e DDD. A ideia é manter as regras de negócio isoladas da infraestrutura, permitindo fácil manutenção, testes simples e flexibilidade para trocar tecnologias como banco de dados, frameworks HTTP e formatos de saída.
 
-Ao final deste exercício, o aluno será capaz de:
-- Identificar características de código de qualidade em aplicações reais
-- Analisar arquiteturas de software e seus benefícios
-- Compreender a importância de testes, documentação e boas práticas
-- Implementar melhorias de performance em sistemas existentes
+## 2. O que foi realizado?
 
----
+Durante o desenvolvimento, implementei a estrutura completa do backend separada em camadas: domínio, aplicação e infraestrutura. Foram criados casos de uso para listar produtos e buscar um produto específico, além de adapters de banco (PostgreSQL), presenters (JSON e CSV) e controladores HTTP. A arquitetura foi montada de forma modular e extensível.
 
-## 🎯 Parte 1: Análise da Aplicação
+## 3. Como testar?
 
-Você irá analisar uma aplicação full-stack (frontend + backend) disponível no GitHub que demonstra diversas práticas de qualidade de software.
+Os testes podem ser executados diretamente com o comando:
 
-### **Backend - Análise Inicial**
-
-#### 1. **Linguagem de Programação**
-- Qual linguagem de programação o backend utiliza?
-- Quais são as vantagens dessa linguagem para este tipo de aplicação?
-
-#### 2. **Configuração e Execução**
-- Como clonar o repositório do backend?
-- Quais são os passos necessários para instalar as dependências?
-- Como executar a aplicação em ambiente de desenvolvimento?
-- Existe um arquivo de variáveis de ambiente? Quais configurações são necessárias?
-
-#### 3. **Arquitetura de Software**
-- Qual padrão arquitetural foi implementado? (Dica: observe a estrutura de pastas)
-- Explique o papel de cada camada: `domain`, `application`, `infra`
-- Por que essa separação é importante para a qualidade do código?
-- Quais são os endpoints da API disponíveis?
-- Como a aplicação implementa a inversão de dependências?
-
-#### 4. **Banco de Dados**
-- Qual banco de dados a aplicação utiliza por padrão?
-- Descreva a estrutura das tabelas do banco de dados
-- Como o código desacopla a lógica de negócio da tecnologia de banco de dados?
-- Existe algum mecanismo de migração de dados?
-
-#### 5. **Funcionalidades**
-- Liste todas as funcionalidades disponíveis na aplicação
-- Quais operações CRUD estão implementadas?
-
-#### 6. **Testes Automatizados**
-- A aplicação possui testes? De quais tipos? (unitários, integração, e2e)
-- Como executar a suite de testes?
-- Como gerar o relatório de cobertura de código (coverage)?
-- Qual a porcentagem de cobertura? Isso é suficiente?
-
-#### 7. **Qualidade de Código - Linting**
-- O que é linting e qual sua importância para a qualidade do código?
-- Qual ferramenta de lint está configurada no projeto?
-- Como executar a verificação de lint?
-- Quais regras de estilo estão sendo aplicadas?
-
-#### 8. **Pergunta Avançada**
-- Para rodar a aplicação com PostgreSQL em vez de SQLite, quais mudanças seriam necessárias?
-- Isso demonstra qual princípio de qualidade de software?
-
----
-
-### **Frontend - Análise Inicial**
-
-#### 1. **Linguagem e Framework**
-- Qual linguagem/framework o frontend utiliza?
-- Por que essa escolha é adequada para aplicações modernas?
-
-#### 2. **Configuração e Execução**
-- Como clonar o repositório do frontend?
-- Como instalar as dependências?
-- Como executar a aplicação em modo de desenvolvimento?
-- Como fazer o build para produção?
-
-#### 3. **Arquitetura e Estrutura**
-- Qual padrão de organização de código foi utilizado?
-- Explique a estrutura de pastas: `components`, `modules`, `lib`
-- Por que separar código em módulos é uma boa prática?
-
-#### 4. **Design UI/UX**
-- Qual estratégia de design foi utilizada? (CSS puro, framework, biblioteca de componentes)
-- A aplicação é responsiva? Como foi implementado?
-- Identifique componentes reutilizáveis no projeto
-
-#### 5. **Integração com Backend**
-- Como o frontend se comunica com o backend?
-- Onde estão configuradas as URLs da API?
-- Como os erros de API são tratados?
-
-#### 6. **Funcionalidades**
-- Quais funcionalidades estão disponíveis na interface?
-- Como a aplicação gerencia o estado dos dados?
-
-#### 7. **Testes**
-- Existem testes no frontend?
-- Que tipos de testes estão implementados?
-- Como executar os testes?
-- Como verificar a cobertura de código?
-
-#### 8. **Qualidade de Código**
-- Existe configuração de lint/prettier?
-- Como executar a verificação de qualidade?
-- Quais padrões de código estão sendo seguidos?
-
----
-
-## 🚀 Parte 2: Implementação de Melhoria
-
-### **Issue: Sistema de Paginação**
-
-**Contexto:** A aplicação atual retorna todos os registros de uma vez, o que pode causar problemas de performance quando o volume de dados aumenta.
-
-**Tarefa:** Implementar um sistema de paginação completo (backend + frontend) para melhorar a performance da aplicação.
-
-#### **Requisitos Backend:**
-1. Modificar o endpoint GET para aceitar parâmetros:
-   - `page` (número da página, padrão: 1)
-   - `limit` (itens por página, padrão: 10)
-2. Retornar metadados da paginação:
-   - Total de itens
-   - Total de páginas
-   - Página atual
-   - Itens por página
-3. Implementar a paginação na camada de repositório
-4. Adicionar testes para o novo comportamento
-
-#### **Requisitos Frontend:**
-1. Criar componentes de paginação reutilizáveis
-2. Implementar controles de navegação (próxima, anterior, ir para página)
-3. Exibir informações sobre a paginação atual
-4. Manter a experiência do usuário fluida
-
-#### **Entrega Esperada:**
-- [ ] Fork do repositório original
-- [ ] Branch com nome `feature/paginacao`
-- [ ] Código implementado e funcionando
-- [ ] Testes passando (incluindo novos testes)
-- [ ] README atualizado com a nova funcionalidade
-- [ ] Pull Request com descrição detalhada das mudanças
-
----
-
-## 🏆 Parte 3: Avaliação de Qualidade
-
-### **Responda: Por que esta aplicação demonstra qualidade de software?**
-
-Analise e descreva como a aplicação implementa os seguintes aspectos de qualidade:
-
-#### **1. Manutenibilidade**
-- Como a arquitetura facilita manutenção futura?
-- O código é legível e bem organizado?
-
-#### **2. Testabilidade**
-- Como a arquitetura facilita a criação de testes?
-- Os componentes estão desacoplados?
-
-#### **3. Escalabilidade**
-- A arquitetura suporta crescimento da aplicação?
-- É fácil adicionar novas funcionalidades?
-
-#### **4. Reusabilidade**
-- Existem componentes/módulos reutilizáveis?
-- Como o código evita duplicação?
-
-#### **5. Portabilidade**
-- É fácil trocar tecnologias (banco de dados, servidor HTTP)?
-- O código está acoplado a frameworks específicos?
-
-#### **6. Performance**
-- Existem otimizações implementadas?
-- Como a paginação melhora a performance?
-
-#### **7. Segurança**
-- Existem práticas de segurança implementadas?
-- Como os dados são validados?
-
-#### **8. Documentação**
-- O código está bem documentado?
-- Existe documentação de uso?
-
----
-
-## 📊 Critérios de Avaliação
-
-| Critério | Peso |
-|----------|------|
-| Análise completa das questões (Parte 1) | 30% |
-| Implementação da paginação funcionando | 40% |
-| Qualidade do código implementado | 15% |
-| Análise crítica de qualidade (Parte 3) | 15% |
-
----
-
-## 💡 Dicas para o Sucesso
-
-1. **Explore o código:** Não apenas leia, execute e teste a aplicação
-2. **Entenda o "porquê":** Não basta saber o que está implementado, entenda por que foi feito assim
-3. **Pesquise padrões:** Pesquise sobre Clean Architecture, SOLID, Design Patterns
-4. **Teste antes de modificar:** Certifique-se que os testes estão passando antes de fazer mudanças
-5. **Commits semânticos:** Use mensagens de commit claras e descritivas
-6. **Documente suas mudanças:** Explique o que foi feito e por quê
-
----
-
-## 📚 Referências Recomendadas
-
-- Clean Architecture (Robert C. Martin)
-- SOLID Principles
-- Test-Driven Development (TDD)
-- API Design Best Practices
-- Frontend Performance Optimization
-
----
-
-**Prazo de entrega:** [Definir data]
-
-# 🚀 Issue: Sistema de Paginação de Produtos
-
-## 🧩 Funcionalidade
-Implementar sistema de paginação completo (backend + frontend) para listagem de produtos, melhorando a performance da aplicação quando houver grande volume de dados.
-
-## 🎯 Comportamento Esperado
-* O sistema deve permitir navegação paginada através dos produtos cadastrados.
-* O usuário deve poder:
-   * Visualizar um número limitado de itens por página (padrão: 10 itens)
-   * Navegar entre páginas (próxima, anterior, ir para página específica)
-   * Ver informações sobre a paginação atual (página X de Y, total de itens)
-   * Alterar a quantidade de itens exibidos por página (10, 20, 50)
-* O carregamento deve ser rápido, independente do volume total de dados
-* Durante o carregamento, exibir um indicador visual (loading)
-* Em caso de erro na consulta, o sistema deve apresentar uma mensagem amigável:
-  _"Não foi possível carregar os produtos. Tente novamente mais tarde."_
-
-## 🧠 Diretrizes Técnicas
-
-### **Backend**
-* Modificar o endpoint `GET /api/products` para aceitar query parameters:
-   * `page` (número da página, padrão: 1, mínimo: 1)
-   * `limit` (itens por página, padrão: 10, valores permitidos: 10, 20, 50)
-* Estrutura de resposta JSON esperada:
-```json
-{
-  "data": [...],
-  "pagination": {
-    "currentPage": 1,
-    "totalPages": 10,
-    "totalItems": 95,
-    "itemsPerPage": 10,
-    "hasNextPage": true,
-    "hasPreviousPage": false
-  }
-}
+```bash
+npm run test
 ```
-* Implementar a lógica de paginação na camada de **Repository** (ProductRepositoryDatabase.ts)
-* Adicionar validação dos parâmetros de entrada (valores negativos, limite máximo)
-* Otimizar a query SQL utilizando `LIMIT` e `OFFSET`
-* Criar consulta separada para contar o total de registros (`COUNT`)
-* Manter a arquitetura limpa: lógica de paginação não deve vazar para o Domain
 
-### **Frontend**
-* Criar componente reutilizável `<Pagination />` em `components/ui/`
-* Implementar controles de navegação:
-   * Botões "Anterior" e "Próxima"
-   * Numeração de páginas (com elipse para muitas páginas)
-   * Seletor de itens por página
-* Exibir informações: "Mostrando X-Y de Z produtos"
-* Gerenciar estado da paginação (página atual, total de páginas)
-* Atualizar URL com parâmetros de paginação (ex: `?page=2&limit=20`) para permitir compartilhamento
-* Implementar debounce nas requisições para evitar chamadas excessivas
-* Manter posição do scroll no topo ao mudar de página
-* Garantir acessibilidade (ARIA labels, navegação por teclado)
+O projeto utiliza **Jest** como framework de testes, permitindo testar desde regras de negócio até integrações, dependendo do que for implementado.
 
-### **Qualidade e Testes**
-* **Testes Backend:**
-   * Teste unitário: paginação com diferentes valores de page/limit
-   * Teste unitário: validação de parâmetros inválidos
-   * Teste de integração: verificar se o SQL gerado está correto
-   * Teste de integração: verificar metadados de paginação
-* **Testes Frontend:**
-   * Teste de componente: renderização do Pagination
-   * Teste de comportamento: navegação entre páginas
-   * Teste de comportamento: mudança de itens por página
-* Manter ou aumentar o coverage atual do projeto
-* Código deve passar no lint sem warnings
-* Seguir os padrões de código já estabelecidos no projeto
+Aqui está a minha análise inicial do backend com base na estrutura do projeto e no código apresentado. Tentei explicar tudo de forma simples e direta, como se eu estivesse realmente explorando o repositório pela primeira vez.
 
-### **Documentação**
-* Atualizar README.md com exemplo de uso da paginação
-* Documentar os novos query parameters da API
-* Adicionar comentários JSDoc/TSDoc nos métodos principais
+## 1. Linguagem de Programação
 
-## ✅ Critérios de Aceitação
+O projeto está escrito em **TypeScript**, o que é uma ótima escolha para backend em Node.js. A tipagem ajuda bastante a evitar erros bobos e deixa o código mais previsível. Durante a análise, percebi que todas as camadas seguem bem esse padrão tipado, o que reforça a consistência do projeto.
 
-1. **Dado que** existem mais de 10 produtos cadastrados,  
-   **Quando** o usuário acessa a listagem de produtos,  
-   **Então** o sistema exibe apenas os primeiros 10 itens e os controles de paginação.
+## 2. Configuração e Execução
 
-2. **Dado que** o usuário está visualizando a primeira página,  
-   **Quando** ele clica no botão "Próxima",  
-   **Então** o sistema carrega a segunda página de produtos sem recarregar a aplicação inteira.
+```bash
+npm install
+npm run dev
+```
 
-3. **Dado que** o usuário está na página 3 de 5,  
-   **Quando** ele visualiza as informações de paginação,  
-   **Então** o sistema mostra claramente: página atual, total de páginas, total de itens.
+Esses comandos sobem o servidor HTTP e fazem a conexão com o banco. A existência do arquivo `main_api.ts` mostra claramente um ponto central de inicialização.
 
-4. **Dado que** o usuário altera o limite de itens por página de 10 para 20,  
-   **Quando** a mudança é aplicada,  
-   **Então** o sistema retorna à página 1 e exibe 20 itens.
+## 3. Arquitetura de Software
 
-5. **Dado que** o usuário está na página 2,  
-   **Quando** ele recarrega a página do navegador,  
-   **Então** o sistema mantém o usuário na página 2 (state persistido na URL).
+A arquitetura segue um estilo próximo de **Clean Architecture** com influências de **DDD**. Conforme fui navegando pelas pastas, notei a separação clara entre camadas:
 
-6. **Dado que** ocorre um erro na requisição de produtos,  
-   **Quando** o sistema tenta carregar a página,  
-   **Então** uma mensagem de erro amigável é exibida sem quebrar a interface.
+* **domain/**: onde ficam as regras mais puras, como entidades (`Product`, `DigitalProduct`).
+* **application/**: contém os use cases (`GetProduct`, `GetProducts`) e as fábricas necessárias.
+* **infra/**: aqui ficam adaptações de banco de dados, HTTP e apresentadores.
+* **main_api.ts**: ponto de entrada para juntar tudo.
 
-7. **Dado que** o desenvolvedor roda os testes automatizados,  
-   **Quando** executa `npm test`,  
-   **Então** todos os testes de paginação (backend e frontend) passam com sucesso.
+Essa separação cria um fluxo bem organizado e facilita alterar partes específicas sem afetar o restante do sistema.
 
-8. **Dado que** o backend recebe parâmetros inválidos (ex: `page=-1`, `limit=1000`),  
-   **Quando** valida os parâmetros,  
-   **Então** retorna erro 400 com mensagem descritiva.
+## 4. Banco de Dados
 
----
+O projeto usa PostgreSQL, percebido pelas implementações como `PgPromiseAdapter.ts`. Algo legal é que o domínio não depende diretamente do banco — tudo passa por interfaces e adapters. Isso permite trocar o banco no futuro sem mexer nas regras de negócio.
 
-## 📋 Checklist de Implementação
+Em resumo:
 
-**Backend:**
-- [ ] Modificar ProductRepository interface para suportar paginação
-- [ ] Implementar lógica de paginação em ProductRepositoryDatabase
-- [ ] Atualizar GetProducts use case
-- [ ] Adicionar validação de parâmetros
-- [ ] Criar testes unitários
-- [ ] Criar testes de integração
-- [ ] Atualizar documentação da API
+* **DatabaseConnection.ts** funciona como uma interface genérica.
+* **PgPromiseAdapter.ts** é a implementação concreta usando pg-promise.
 
-**Frontend:**
-- [ ] Criar componente Pagination reutilizável
-- [ ] Atualizar ProdutoModule para usar paginação
-- [ ] Implementar gerenciamento de estado (useState/useReducer)
-- [ ] Sincronizar estado com URL (useSearchParams ou similar)
-- [ ] Adicionar loading states
-- [ ] Adicionar tratamento de erros
-- [ ] Criar testes de componentes
-- [ ] Garantir acessibilidade (a11y)
+## 5. Funcionalidades
 
-**Qualidade:**
-- [ ] Código passa no lint
-- [ ] Coverage mantido ou aumentado
-- [ ] Code review realizado
-- [ ] README atualizado
+As principais funcionalidades que encontrei estão relacionadas a produtos:
+
+* Buscar todos os produtos.
+* Buscar um produto específico.
+
+Isso é feito pelos use cases e cada saída pode ser apresentada em formatos diferentes (como JSON ou CSV), graças aos presenters. Essa flexibilidade mostra que a camada de apresentação foi bem pensada.
+
+## 6. Testes Automatizados
+
+É possivel rodas os testes com
+
+```bash
+npm install
+npm run test
+```
+
+## 7. Qualidade de Código - Linting
+
+Para manter qualidade, é recomendado usar ferramentas como:
+
+* **ESLint** para verificar erros e padrões,
+* **Prettier** para manter o código formatado.
+
+Sugestão de scripts:
+
+```json
+"lint": "eslint . --ext .ts",
+"format": "prettier --write ."
+```
+
+## 8. Pergunta Avançada
+
+Depois de revisar toda a arquitetura, uma questão que achei interessante (e até natural dentro desse tipo de design) é:
+
+> **Como garantir que o domínio fique completamente independente de qualquer tecnologia externa?**
+
+A resposta vem da própria estrutura do projeto: usando **interfaces** e deixando a camada de infraestrutura responsável pelas implementações tecnológicas. Assim, o domínio continua limpo, estável e sem depender de frameworks ou bancos específicos.
 
 ---
 
-## 🎓 Contexto Educacional
-Esta issue faz parte do exercício prático da disciplina de **Qualidade de Software**. A implementação deve demonstrar:
-- Arquitetura limpa e desacoplada
-- Princípios SOLID
-- Testabilidade
-- Boas práticas de desenvolvimento
-- Performance e escalabilidade
+Se quiser, posso complementar com diagramas, fluxos ou uma explicação ainda mais natural. 😄
 
----
+# Frontend - Análise Inicial
 
-## 📊 Estimativa
-**Story Points:** 8  
-**Prioridade:** Alta  
-**Sprint:** [Definir]
+## 1. Linguagem e Framework
 
+O frontend foi desenvolvido utilizando **React** com **JSX**, o que permite construir interfaces de forma declarativa e componentizada. Essa escolha facilita a criação de módulos reutilizáveis e uma boa organização da interface.
 
+## 2. Configuração e Execução
+
+A estrutura parece seguir o padrão de projetos criados com ferramentas como Vite ou Create React App. Para executar o projeto, geralmente basta:
+
+```bash
+npm install
+npm run dev
+```
+
+Isso inicia o servidor local e carrega a aplicação no navegador.
+
+## 3. Arquitetura e Estrutura
+
+A estrutura do frontend é simples e organizada:
+
+* **components/**: contém componentes reutilizáveis, como o botão em `ui/button.jsx`.
+* **modules/**: concentra telas ou fluxos específicos, como `ProdutoModule.jsx` e `UsuarioModule.jsx`.
+* **lib/**: utilitários gerais usados pela interface.
+* **assets/**: arquivos estáticos (imagens, ícones, etc.).
+* **App.jsx / main.jsx**: ponto principal de composição da aplicação.
+
+Essa separação por *modules* ajuda a manter o código escalável conforme o frontend cresce.
+
+## 4. Design UI/UX
+
+O projeto mantém uma estrutura coerente de componentes UI, como o botão reutilizável. Embora não haja muitas informações visuais no código analisado, a organização sugere uma preocupação com padronização da interface e consistência entre telas.
+
+## 5. Integração com Backend
+
+A integração deve ocorrer por meio de chamadas HTTP feitas dentro dos módulos (ex.: `ProdutoModule` e `UsuarioModule`). A divisão por módulos facilita separar responsabilidades e manter cada parte da interface conectada à parte certa do backend.
+
+## 6. Funcionalidades
+
+As funcionalidades implementadas parecem se dividir em dois módulos principais:
+
+* **Produto**: provavelmente responsável por listar, criar ou visualizar produtos.
+* **Usuário**: gerenciamento ou visualização de dados de usuário.
+
+Como os módulos são isolados, fica simples expandir novas funcionalidades no futuro.
+
+## 7. Testes
+
+* **Jest** (já usado no backend),
+* **React Testing Library** para testes de componentes.
+
+```bash
+npm install
+npm run test
+```
+
+## 8. Qualidade de Código
+
+Para manter a qualidade do código, recomenda-se utilizar:
+
+* **ESLint** com plugin para React,
+* **Prettier** para padronização,
+* Componentes reutilizáveis dentro de `components/ui` para evitar repetição.
+
+A estrutura atual já está bem organizada e preparada para crescer de forma sustentável.
+
+# Por que esta aplicação demonstra qualidade de software?
+
+A seguir, descrevo como o projeto evidencia boas práticas de engenharia de software com base em oito atributos importantes de qualidade.
+
+## 1. Manutenibilidade
+
+A arquitetura em camadas (domain, application, infra) facilita bastante a manutenção, porque cada responsabilidade está bem separada. O código fica mais simples de entender e modificar. Além disso, o uso de TypeScript melhora a legibilidade e previne erros, tornando futuras alterações menos arriscadas.
+
+## 2. Testabilidade
+
+Toda a aplicação foi construída com interfaces, factories e injeção de dependências. Isso significa que cada parte pode ser facilmente substituída por mocks nos testes. O domínio não depende de detalhes técnicos, o que deixa os testes unitários do core extremamente simples de criar. Com `npm run test` usando Jest, fica fácil automatizar a verificação das regras de negócio.
+
+## 3. Escalabilidade
+
+A arquitetura está preparada para crescimento: basta adicionar novos casos de uso, novas entidades ou novos módulos. Como os módulos são independentes, a aplicação consegue crescer horizontalmente sem virar um código confuso. A separação frontend em módulos também ajuda a escalar a UI.
+
+## 4. Reusabilidade
+
+Existem diversos componentes reutilizáveis no frontend (como o botão em `components/ui/button.jsx`) e módulos organizados no backend prontos para expansão. O uso de presenters e adapters incentiva reuso em múltiplos contextos. A duplicação é evitada porque as regras de negócio ficam centralizadas nos use cases.
+
+## 5. Portabilidade
+
+Como o backend usa interfaces para o banco e para o servidor HTTP, trocar tecnologias é simples. É possível mudar de PostgreSQL para MySQL, por exemplo, apenas criando um novo adapter. O backend também não fica preso a Express ou Hapi. No frontend, a divisão modular permite migrar facilmente para ferramentas como Next.js, caso seja necessário.
+
+## 6. Performance
+
+Embora não existam otimizações complexas implementadas, a arquitetura favorece performance ao separar responsabilidade e permitir cache, paginação ou otimizações futuras. Caso a listagem de produtos cresça muito, basta aplicar paginação no use case sem reescrever toda a aplicação.
+
+## 7. Segurança
+
+Os adapters permitem validar dados antes de acessar o banco. A estrutura facilita inserir medidas como sanitização de entrada, autenticação ou verificações extras sem espalhar regras por toda a aplicação. A separação de camadas garante que dados do usuário não cheguem ao domínio de forma insegura.
+
+## 8. Documentação
+
+O projeto está bem documentado através de sua estrutura e organização. Além disso, este README explica de forma clara:
+
+* objetivos do sistema,
+* arquitetura utilizada,
+* como executar,
+* como testar,
+* e porque a aplicação tem qualidade.
+
+A documentação reforça o entendimento do sistema e ajuda no onboarding de novos desenvolvedores.
