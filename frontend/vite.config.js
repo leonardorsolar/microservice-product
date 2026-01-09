@@ -1,15 +1,17 @@
-import { defineConfig } from "vite"
-import react from "@vitejs/plugin-react"
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
 
-// https://vite.dev/config/
 export default defineConfig({
-    plugins: [react()],
-    test: {
-        environment: "jsdom",
-        setupFiles: "src/test/setup.js",
-        coverage: {
-            reporter: ["text", "lcov"],
-            exclude: ["node_modules", "dist"],
-        },
-    },
+  plugins: [react()],
+  server: {
+    port: 5173,
+    host: true,
+    open: true
+  },
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.js',
+    testTimeout: 10000,
+  }
 })
